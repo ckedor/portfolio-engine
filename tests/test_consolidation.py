@@ -64,3 +64,15 @@ def test_later_prices_do_not_change_earlier_days(database, monkeypatch):
     )
     expected = whole[whole[0] <= '2025-06-30'].reset_index(drop=True)
     pd.testing.assert_frame_equal(cut, expected)
+
+
+def test_a_us_dividend_is_paid_in_reais_at_that_days_ptax(database):
+    facts = composition.build_market_read_service().facts()
+    trades = composition.build_trade_service().all()
+    portfolio = build_portfolio(facts, trades, config.TODAY)
+    item = next(d for d in facts.distributions if d.asset_id == 12 and d.payment_date.year == 2025)
+    paid = next(d for d in portfolio.dividends if d.asset_id == 12 and d.day == item.payment_date)
+    held = held_on(trades, facts.splits, 12, item.last_day_before)
+    assert paid.amount_usd == pytest.approx(held * item.value_per_share)
+    rate = facts.usd_brl.set_index('date')['usd_brl'].asof(pd.Timestamp(item.payment_date))
+    assert paid.amount == pytest.approx(paid.amount_usd * rate)

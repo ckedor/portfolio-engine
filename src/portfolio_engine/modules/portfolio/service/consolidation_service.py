@@ -84,10 +84,21 @@ def received_dividends(
 
 
 def build_portfolio(facts: MarketFacts, trades: list[Trade], as_of: date) -> Portfolio:
+    # The stored closes are restated for every split known, and the
+    # calculation applies only those up to `as_of`: a split after it is undone
+    # in the prices, so a past day is worth what it was then.
+    quotes = {}
+    for asset_id, frame in facts.quotes.items():
+        frame = frame[['date', 'close']].copy()
+        for split in facts.splits:
+            if split.asset_id == asset_id and split.date > as_of:
+                before = frame['date'] < pd.Timestamp(split.date)
+                frame.loc[before, 'close'] *= split.factor
+        quotes[asset_id] = frame
     return Portfolio(
         assets=facts.assets,
         trades=trades,
-        quotes={asset_id: frame[['date', 'close']] for asset_id, frame in facts.quotes.items()},
+        quotes=quotes,
         usd_brl=facts.usd_brl,
         indexes=facts.indexes,
         dividends=received_dividends(

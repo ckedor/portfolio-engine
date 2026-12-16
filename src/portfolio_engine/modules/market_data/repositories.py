@@ -24,19 +24,19 @@ class AssetRepository:
     def upsert(self, assets: Iterable[Asset]) -> None:
         self.db.executemany(
             'INSERT INTO asset (id, ticker, name, type_id, category, currency_id, exchange, '
-            'quote_source, provider_symbol, fixed_income_type_id, fee, index_name) '
-            'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) '
+            'quote_source, provider_symbol, fixed_income_type_id, fee, index_name, isin) '
+            'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) '
             'ON CONFLICT (id) DO UPDATE SET ticker = excluded.ticker, name = excluded.name, '
             'type_id = excluded.type_id, category = excluded.category, '
             'currency_id = excluded.currency_id, exchange = excluded.exchange, '
             'quote_source = excluded.quote_source, provider_symbol = excluded.provider_symbol, '
             'fixed_income_type_id = excluded.fixed_income_type_id, fee = excluded.fee, '
-            'index_name = excluded.index_name',
+            'index_name = excluded.index_name, isin = excluded.isin',
             [
                 (
                     a.id, a.ticker, a.name, a.type_id, a.category, int(a.currency),
                     a.exchange_code, a.quote_source and str(a.quote_source), a.provider_symbol,
-                    a.fixed_income_type_id, a.fee, a.index,
+                    a.fixed_income_type_id, a.fee, a.index, a.isin,
                 )
                 for a in assets
             ],
@@ -57,6 +57,7 @@ class AssetRepository:
                 fixed_income_type_id=row['fixed_income_type_id'],
                 fee=row['fee'],
                 index=row['index_name'],
+                isin=row['isin'],
             )
             for row in self.db.execute('SELECT * FROM asset ORDER BY id')
         ]

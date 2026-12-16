@@ -39,7 +39,7 @@ class MarketSnapshot:
                 re.compile(r'/fundsProxy/fundsCall/GetListedSupplementFunds/(.+)'),
                 self._b3_page('funds', 'identifierFund'),
             ),
-            ('api.tiingo.com', re.compile(r'/tiingo/daily/([\w.-]+)/prices'), self._tiingo),
+            ('query1.finance.yahoo.com', re.compile(r'/v8/finance/chart/([\w.^=-]+)'), self._yahoo),
             ('api.binance.com', re.compile(r'/api/v3/klines'), self._binance),
         ]  # fmt: skip
 
@@ -63,7 +63,8 @@ class MarketSnapshot:
         return handler
 
     def _bcb_sgs(self, match: re.Match[str], params: dict[str, Any]) -> Response:
-        """`dataInicial` and `dataFinal`, dd/mm/yyyy, both inclusive."""
+        """`dataInicial` and `dataFinal`, dd/mm/yyyy, both inclusive. A monthly
+        series (dated the 1st) also answers with the month `dataInicial` falls in."""
         content = self._read(f'bcb/sgs/{match[1]}.json')
         if content is None:
             return NOT_FOUND
@@ -73,7 +74,10 @@ class MarketSnapshot:
 
         start = day(params['dataInicial']) if 'dataInicial' in params else date.min
         end = day(params['dataFinal']) if 'dataFinal' in params else date.max
-        rows = [row for row in json.loads(content) if start <= day(row['data']) <= end]
+        rows = json.loads(content)
+        if all(row['data'].startswith('01/') for row in rows):
+            start = start.replace(day=1)
+        rows = [row for row in rows if start <= day(row['data']) <= end]
         return Response(200, json.dumps(rows).encode())
 
     def _b3_page(self, folder: str, key: str) -> Handler:
@@ -90,15 +94,27 @@ class MarketSnapshot:
 
         return handler
 
-    def _tiingo(self, match: re.Match[str], params: dict[str, Any]) -> Response:
-        """`startDate` and `endDate`, yyyy-mm-dd, both inclusive."""
-        content = self._read(f'tiingo/daily/{match[1].lower()}.json')
+    def _yahoo(self, match: re.Match[str], params: dict[str, Any]) -> Response:
+        """`period1` (inclusive) and `period2` (exclusive), epoch seconds,
+        cut both the sessions and the events."""
+        content = self._read(f'yahoo/chart/{match[1].upper()}.json')
         if content is None:
-            return NOT_FOUND
-        start = params.get('startDate', '0000-00-00')
-        end = params.get('endDate', '9999-99-99')
-        rows = [row for row in json.loads(content) if start <= row['date'][:10] <= end]
-        return Response(200, json.dumps(rows).encode())
+            error = {'code': 'Not Found', 'description': 'No data found, symbol may be delisted'}
+            return Response(404, json.dumps({'chart': {'result': None, 'error': error}}).encode())
+        start = int(params.get('period1', 0))
+        end = int(params.get('period2', 2**63))
+        chart = json.loads(content)
+        result = chart['chart']['result'][0]
+        keep = [i for i, ts in enumerate(result['timestamp']) if start <= ts < end]
+        result['timestamp'] = [result['timestamp'][i] for i in keep]
+        for group in result['indicators'].values():
+            for series in group:
+                for name, values in series.items():
+                    series[name] = [values[i] for i in keep]
+        events = result.get('events', {})
+        for kind, items in events.items():
+            events[kind] = {k: v for k, v in items.items() if start <= int(k) < end}
+        return Response(200, json.dumps(chart).encode())
 
     def _binance(self, match: re.Match[str], params: dict[str, Any]) -> Response:
         """`symbol`, `interval`, `startTime` and `endTime` in ms, and at most

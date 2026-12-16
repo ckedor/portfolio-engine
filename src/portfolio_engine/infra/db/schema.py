@@ -125,6 +125,24 @@ MIGRATIONS: list[str] = [
         duration_ms REAL NOT NULL
     );
     """,
+    # B3 lists a company's events once per share class: the ISIN says which
+    # are this asset's. And one distribution can be paid in installments, so
+    # the payment date is part of its key.
+    """
+    ALTER TABLE asset ADD COLUMN isin TEXT;
+
+    CREATE TABLE cash_distribution_new (
+        asset_id INTEGER NOT NULL REFERENCES asset(id),
+        last_day_before TEXT NOT NULL,
+        label TEXT NOT NULL,
+        value_per_share REAL NOT NULL,
+        payment_date TEXT,
+        PRIMARY KEY (asset_id, last_day_before, label, payment_date)
+    );
+    INSERT INTO cash_distribution_new SELECT * FROM cash_distribution;
+    DROP TABLE cash_distribution;
+    ALTER TABLE cash_distribution_new RENAME TO cash_distribution;
+    """,
 ]
 
 

@@ -19,22 +19,26 @@ consolidate | report`. Tests: `uv run pytest`, and `npm test` in `frontend/`.
 
 ## The market
 
-`market/` is the market as the providers published it, in each provider's own
-format, from 2022 to 2026-11-30 (the app's today, `PORTFOLIO_TODAY`):
+`market/` is the market as the providers published it, their own responses,
+from 2022 to 2026-11-30 (the app's today, `PORTFOLIO_TODAY`). Every provider is
+public and needs no key:
 
 | Provider | What | Files |
 |---|---|---|
 | B3, COTAHIST | daily sessions of the B3 stocks, FIIs and ETFs | `b3/cotahist/*.ZIP`, only these tickers' lines |
-| B3, listed companies and funds | splits and cash distributions | `b3/events/` |
+| B3, listed companies and funds | splits and cash distributions, per share class | `b3/events/` |
 | Banco Central, SGS | CDI (12), IPCA (433), USD/BRL PTAX (1) | `bcb/sgs/<code>.json` |
-| Tiingo | US listings' daily prices | `tiingo/daily/<ticker>.json` |
+| Yahoo Finance, chart | VOO and AAPL: daily prices, dividends and splits | `yahoo/chart/<symbol>.json` |
 | Binance | BTC and ETH daily klines, against USDT | `binance/klines/` |
 
-The app has no internet. `infra/market_snapshot.py` stands in for it: it
-answers each provider's real URL from those files and applies the query the
-way the provider does (date ranges, Binance's page limit), so the integration
-clients cannot tell it from the endpoint. Pointing them at the providers is a
-different `Transport`. B3 publishes distributions for the last year only.
+The integration clients build each provider's real URL and read its real
+answer through a `Transport`. By default that is `infra/market_snapshot.py`,
+which answers those URLs from the files and applies the query the way the
+provider does (date ranges, Binance's page limit, BCB's monthly series), so a
+client cannot tell it from the endpoint. With `MARKET_SOURCE=live` it is
+`infra/live.py`, the providers themselves; the same ingestion then stores the
+same rows. B3 publishes distributions for the last year only, and Yahoo dates
+a dividend by its ex-date.
 
 The trades are made up: a deterministic investor buying about monthly at the
 sessions' real closes.

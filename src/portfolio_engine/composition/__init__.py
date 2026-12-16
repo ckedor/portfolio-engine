@@ -11,7 +11,8 @@ from portfolio_engine.infra.integrations.b3_corporate_events_client import (
 from portfolio_engine.infra.integrations.b3_cotahist_client import B3CotahistClient
 from portfolio_engine.infra.integrations.bcb_client import BcbClient
 from portfolio_engine.infra.integrations.binance_client import BinanceClient
-from portfolio_engine.infra.integrations.tiingo_client import TiingoClient
+from portfolio_engine.infra.integrations.yahoo_client import YahooClient
+from portfolio_engine.infra.live import LiveTransport
 from portfolio_engine.infra.market_snapshot import MarketSnapshot
 from portfolio_engine.modules.market_data.adapters.market_data_provider import (
     MarketDataProvider,
@@ -43,12 +44,14 @@ def build_uow() -> UnitOfWork:
 
 
 def build_market_data_provider() -> MarketDataProvider:
-    transport = MarketSnapshot(config.MARKET_DIR)
+    transport = (
+        LiveTransport() if config.MARKET_SOURCE == 'live' else MarketSnapshot(config.MARKET_DIR)
+    )
     return MarketDataProvider(
         bcb=BcbClient(transport),
         cotahist=B3CotahistClient(transport),
         b3_events=B3CorporateEventsClient(transport),
-        tiingo=TiingoClient(transport),
+        yahoo=YahooClient(transport),
         binance=BinanceClient(transport),
         today=config.TODAY,
     )

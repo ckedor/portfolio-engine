@@ -42,7 +42,7 @@ class MarketDataIngestionService:
         results = [self._run('catalog', self._register_assets)]
         results.append(self._run('bcb:usd_brl', self._ingest_usd_brl))
         results += [self._run(f'bcb:{name}', self._index_step(name)) for name in INDEX_SERIES]
-        results.append(self._run('b3:corporate_events', self._ingest_corporate_events))
+        results.append(self._run('corporate_events', self._ingest_corporate_events))
         results.append(self._run('b3:quotes', self._ingest_b3_quotes))
         with self.uow as uow:
             singles = [a for a in uow.assets.list() if a.quote_source not in (None, QuoteSource.B3)]
@@ -87,39 +87,48 @@ class MarketDataIngestionService:
 
     def _index_step(self, name: str) -> Callable[[UnitOfWork], int]:
         def step(uow: UnitOfWork) -> int:
-            values = self.provider.get_index(name, start=self._since(uow.indexes.last_date(name)))
-            return uow.indexes.upsert(values, source='bcb')
+            last = uow.indexes.last_date(name)
+            values = self.provider.get_index(name, start=self._since(last))
+            # A monthly series answers with the month of `start`, already stored.
+            return uow.indexes.upsert(
+                [v for v in values if not last or v.date > last], source='bcb'
+            )
 
         return step
 
     def _ingest_corporate_events(self, uow: UnitOfWork) -> int:
-        """B3's page lists every event of a code, so it replaces what is
-        stored, and a new split restates the closes already there. Counts
-        only what changed."""
+        """Each provider lists every event of an asset, so it replaces what is
+        stored, and a new split restates the B3 closes already there (Yahoo's
+        come restated). Counts only what changed."""
         changed = 0
         stored = uow.events.distributions()
         for asset in uow.assets.list():
-            if asset.quote_source != QuoteSource.B3:
+            if asset.quote_source not in (QuoteSource.B3, QuoteSource.YAHOO):
                 continue
-            splits, listed = self.provider.get_corporate_events(asset)
+            splits, listed = self.provider.get_corporate_events(asset, start=self.history_start)
             if splits != uow.events.splits(asset.id):
                 uow.events.replace_splits(asset.id, splits)
-                uow.quotes.restate(asset.id, splits)
+                if asset.quote_source == QuoteSource.B3:
+                    uow.quotes.restate(asset.id, splits)
                 changed += len(splits)
-            # Two payments of one kind with the same date (JCP declared twice)
-            # are one distribution of their sum.
+            # Two payments of one kind with the same dates (JCP declared twice)
+            # are one distribution of their sum. Installments, paid on
+            # different days, stay apart.
             merged: dict[tuple, CashDistribution] = {}
             for item in listed:
-                key = (item.last_day_before, item.label)
+                key = (item.last_day_before, item.label, item.payment_date)
                 if key in merged:
                     item = replace(
                         item, value_per_share=merged[key].value_per_share + item.value_per_share
                     )
                 merged[key] = item
-            distributions = sorted(merged.values(), key=lambda d: (d.last_day_before, d.label))
+            distributions = sorted(
+                merged.values(),
+                key=lambda d: (d.last_day_before, d.label, d.payment_date or date.min),
+            )
             if distributions != sorted(
                 (d for d in stored if d.asset_id == asset.id),
-                key=lambda d: (d.last_day_before, d.label),
+                key=lambda d: (d.last_day_before, d.label, d.payment_date or date.min),
             ):
                 uow.events.replace_distributions(asset.id, distributions)
                 changed += len(distributions)

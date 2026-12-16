@@ -12,6 +12,10 @@ DATABASE_PATH = Path(os.environ.get('PORTFOLIO_DB', ROOT / 'data' / 'portfolio.d
 #: The providers' files: what the integrations read instead of the internet.
 MARKET_DIR = Path(os.environ.get('MARKET_DIR', ROOT / 'market'))
 
+#: Where the integrations read the market: `files` (the snapshot in `market/`)
+#: or `live` (the providers themselves, for a machine with internet).
+MARKET_SOURCE = os.environ.get('MARKET_SOURCE', 'files')
+
 #: The app's today. The market files end here, so the app's clock does too.
 TODAY = date.fromisoformat(os.environ.get('PORTFOLIO_TODAY', '2026-11-30'))
 

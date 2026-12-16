@@ -4,11 +4,15 @@ import base64
 import json
 from datetime import date
 
+import pytest
+
 from portfolio_engine import config
+from portfolio_engine.infra.http import IntegrationError
 from portfolio_engine.infra.integrations.b3_corporate_events_client import B3CorporateEventsClient
 from portfolio_engine.infra.integrations.b3_cotahist_client import B3CotahistClient
-from portfolio_engine.infra.integrations.bcb_client import CDI, BcbClient
+from portfolio_engine.infra.integrations.bcb_client import CDI, IPCA, BcbClient
 from portfolio_engine.infra.integrations.binance_client import BinanceClient
+from portfolio_engine.infra.integrations.yahoo_client import YahooClient
 from portfolio_engine.infra.market_snapshot import MarketSnapshot
 
 snapshot = MarketSnapshot(config.MARKET_DIR)
@@ -65,3 +69,23 @@ def test_b3_pages_are_found_by_the_code_inside_the_request():
 
 def test_an_unknown_url_is_a_404():
     assert snapshot.get('https://example.com/prices').status == 404
+
+
+def test_yahoo_cuts_sessions_and_events_to_the_period():
+    chart = YahooClient(snapshot).get_chart('aapl', start=date(2026, 11, 2), end=date(2026, 11, 6))
+    assert len(chart['timestamp']) == 5
+    assert len(chart['indicators']['quote'][0]['close']) == 5
+    assert all(
+        chart['timestamp'][0] <= int(ts) <= chart['timestamp'][-1]
+        for ts in chart['events'].get('dividends', {})
+    )
+
+
+def test_an_unknown_yahoo_symbol_is_the_providers_404():
+    with pytest.raises(IntegrationError):
+        YahooClient(snapshot).get_chart('ZZZZ', start=date(2026, 1, 1), end=date(2026, 2, 1))
+
+
+def test_bcb_answers_a_monthly_series_with_the_month_the_start_falls_in():
+    rows = BcbClient(snapshot).get_series(IPCA, start=date(2026, 11, 2), end=date(2026, 11, 30))
+    assert rows == [{'data': '01/11/2026', 'valor': '0.36'}]
