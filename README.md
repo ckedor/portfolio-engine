@@ -15,7 +15,7 @@ cd frontend && npm ci && npm run dev
 On start the API migrates the database, ingests what is missing, writes the
 sample trades into an empty portfolio and consolidates, synchronously. The same
 steps run by hand: `uv run python -m portfolio_engine setup | migrate | ingest |
-consolidate | report`. Tests: `uv run pytest`, and `npm test` in `frontend/`.
+consolidate | report`, or from the Operations screen. Tests: `uv run pytest`, and `npm test` in `frontend/`.
 
 ## The market
 
@@ -40,8 +40,9 @@ client cannot tell it from the endpoint. With `MARKET_SOURCE=live` it is
 same rows. B3 publishes distributions for the last year only, and Yahoo dates
 a dividend by its ex-date.
 
-The trades are made up: a deterministic investor buying about monthly at the
-sessions' real closes.
+The trades are made up, from a seed, at the sessions' real closes: a starting
+portfolio, a contribution most months (some skipped, some larger) and now and
+then a rebalance.
 
 ## Architecture
 
