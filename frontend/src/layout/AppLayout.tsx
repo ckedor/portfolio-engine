@@ -17,6 +17,7 @@ import CategoryOutlinedIcon from '@mui/icons-material/CategoryOutlined'
 import SwapHorizIcon from '@mui/icons-material/SwapHoriz'
 import TokenOutlinedIcon from '@mui/icons-material/TokenOutlined'
 import TrendingUpIcon from '@mui/icons-material/TrendingUp'
+import TuneIcon from '@mui/icons-material/Tune'
 import { useState } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 
@@ -27,6 +28,7 @@ const PAGES = [
   { id: '/returns', label: 'Returns', icon: <TrendingUpIcon /> },
   { id: '/wealth', label: 'Wealth', icon: <AccountBalanceOutlinedIcon /> },
   { id: '/trades', label: 'Trades', icon: <SwapHorizIcon /> },
+  { id: '/operations', label: 'Operations', icon: <TuneIcon /> },
 ]
 
 export default function AppLayout() {

@@ -94,8 +94,7 @@ export const useTrades = () =>
   useQuery({ queryKey: ['trades'], queryFn: () => request<{ trades: Trade[] }>('/trades') })
 
 export type TradeChange =
-  | { type: 'save'; id?: number; data: TradeInput }
-  | { type: 'delete'; id: number }
+  { type: 'save'; id?: number; data: TradeInput } | { type: 'delete'; id: number }
 
 /** Every change recalculates the portfolio on the server, so everything read
  *  from it is stale afterwards. */
@@ -111,6 +110,54 @@ export function useChangeTrade() {
           : { method: change.id == null ? 'POST' : 'PUT', body: change.data }
       )
     },
+    onSuccess: () => client.invalidateQueries(),
+  })
+}
+
+export interface IngestionRun {
+  id: number
+  source: string
+  started_at: string
+  finished_at: string
+  rows: number
+  status: 'ok' | 'failed'
+  detail: string | null
+}
+
+export interface Operations {
+  today: string
+  market_source: 'files' | 'live'
+  consolidation: {
+    finished_at: string
+    as_of: string
+    trades: number
+    duration_ms: number
+  } | null
+  current: boolean
+  runs: IngestionRun[]
+}
+
+export const useOperations = () =>
+  useQuery({ queryKey: ['operations'], queryFn: () => request<Operations>('/operations') })
+
+/** Recalculates every position and return from the first trade. */
+export function useConsolidate() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: () =>
+      request<{ trades: number; calculation_ms: number }>('/consolidation', { method: 'POST' }),
+    onSuccess: () => client.invalidateQueries(),
+  })
+}
+
+/** Brings what is missing from the providers, and recalculates if anything came. */
+export function useIngest() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: () =>
+      request<{ runs: IngestionRun[]; calculation_ms: number | null }>('/ingestion', {
+        method: 'POST',
+      }),
     onSuccess: () => client.invalidateQueries(),
   })
 }

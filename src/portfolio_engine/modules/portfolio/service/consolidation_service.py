@@ -141,6 +141,12 @@ class ConsolidationService:
             uow.commit()
         return ConsolidationResult(trades=len(trades), duration_ms=duration_ms)
 
+    def last(self) -> dict | None:
+        """When the last consolidation ran, up to what day, and how long it took."""
+        with self.uow as uow:
+            stamp = uow.consolidated.last_stamp()
+        return dict(stamp) if stamp else None
+
     def is_current(self) -> bool:
         """Whether the last consolidation covers today."""
         with self.uow as uow:

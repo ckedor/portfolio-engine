@@ -109,7 +109,7 @@ export default function OverviewPage() {
           </AppCard>
         </AppGridItem>
         <AppGridItem span={{ xs: 1, lg: 5 }}>
-          <AppCard>
+          <AppCard height="100%">
             <AppStack gap="sm">
               {category ? (
                 <AppText variant="bodySmall" weight="strong">
@@ -136,7 +136,7 @@ export default function OverviewPage() {
         </AppGridItem>
         <AppGridItem span={{ xs: 1, lg: 7 }}>
           {/* How much each category returned in the last 12 months. */}
-          <AppCard>
+          <AppCard height="100%">
             <AppRankedBars
               bars={categories.map((item) => {
                 const { value } = trailingReturn(item.series)

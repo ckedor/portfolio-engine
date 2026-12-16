@@ -14,6 +14,7 @@ import CategoriesPage from './pages/categories/CategoriesPage'
 import OverviewPage from './pages/overview/OverviewPage'
 import ReturnsPage from './pages/returns/ReturnsPage'
 import TradesPage from './pages/trades/TradesPage'
+import OperationsPage from './pages/operations/OperationsPage'
 import WealthPage from './pages/wealth/WealthPage'
 import { ThemeRegistry } from './theme'
 
@@ -31,6 +32,7 @@ const router = createBrowserRouter([
       { path: '/returns', element: <ReturnsPage /> },
       { path: '/wealth', element: <WealthPage /> },
       { path: '/trades', element: <TradesPage /> },
+      { path: '/operations', element: <OperationsPage /> },
       { path: '*', element: <Navigate to="/" replace /> },
     ],
   },

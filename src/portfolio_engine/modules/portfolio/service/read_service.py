@@ -2,6 +2,8 @@
 
 from datetime import date
 
+import pandas as pd
+
 from portfolio_engine.infra.db.unit_of_work import UnitOfWork
 from portfolio_engine.modules.portfolio.service.consolidation_service import (
     CATEGORY_SCOPE,
@@ -94,9 +96,10 @@ class PortfolioReadService:
             'cdi_cagr': _cagr(first_day, last_day, cdi_curve[-1]['acc_return']),
             'positions': sorted(positions, key=lambda position: -position['value']),
             'portfolio': portfolio,
+            # Every month from the first trade, those with nothing put in too.
             'contributions': [
-                {'month': month, 'amount': round(amount, 2)}
-                for month, amount in sorted(contributions.items())
+                {'month': month, 'amount': round(contributions.get(month, 0.0), 2)}
+                for month in pd.period_range(min(contributions), last_day[:7], freq='M').astype(str)
             ],
             'cdi': cdi_curve,
             'categories': [

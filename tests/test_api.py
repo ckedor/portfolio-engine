@@ -68,11 +68,9 @@ def test_a_refused_trade_changes_nothing(client, change):
 
 
 def test_deleting_the_buy_behind_a_sale_is_refused(client):
-    buys = [
-        row
-        for row in client.get('/api/trades').json()['trades']
-        if row['asset_id'] == 1 and row['side'] == 'buy'
-    ]
+    trades = client.get('/api/trades').json()['trades']
+    sold = next(row['asset_id'] for row in trades if row['side'] == 'sell')
+    buys = [row for row in trades if row['asset_id'] == sold and row['side'] == 'buy']
     for row in reversed(buys):  # the oldest first
         response = client.delete(f'/api/trades/{row["id"]}')
         if response.status_code == 422:
@@ -86,3 +84,19 @@ def test_a_manual_ingestion_on_a_current_database_brings_nothing(client):
     assert all(run['status'] == 'ok' for run in answer['runs'])
     assert answer['calculation_ms'] is None
     assert client.get('/api/ingestion/runs').json()[0]['status'] == 'ok'
+
+
+def test_a_recalculation_on_demand_is_stamped(client):
+    before = client.get('/api/operations').json()
+    assert before['current'] and before['today'] == before['consolidation']['as_of']
+    answer = client.post('/api/consolidation').json()
+    assert answer['trades'] == len(client.get('/api/trades').json()['trades'])
+    after = client.get('/api/operations').json()['consolidation']
+    assert after['id'] == before['consolidation']['id'] + 1
+    assert after['duration_ms'] == pytest.approx(answer['calculation_ms'], abs=0.1)
+
+
+def test_every_month_has_a_contribution_even_when_nothing_went_in(client):
+    months = [row['month'] for row in client.get('/api/overview').json()['contributions']]
+    assert months[0] == '2022-01' and months[-1] == '2026-11'
+    assert len(months) == 59
