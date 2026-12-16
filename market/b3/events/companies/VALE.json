@@ -1,0 +1,59 @@
+[
+ {
+  "code": "VALE",
+  "stockDividends": [],
+  "cashDividends": [
+   {
+    "assetIssued": "VALEACNOR0",
+    "paymentDate": "02/09/2026",
+    "rate": "0,46201609300",
+    "relatedTo": "1º Semestre/2026",
+    "approvedOn": "30/07/2026",
+    "isinCode": "BRVALEACNOR0",
+    "label": "DIVIDENDO",
+    "lastDatePrior": "11/08/2026"
+   },
+   {
+    "assetIssued": "VALEACNOR0",
+    "paymentDate": "02/09/2026",
+    "rate": "1,56870580500",
+    "relatedTo": "1º Semestre/2026",
+    "approvedOn": "30/07/2026",
+    "isinCode": "BRVALEACNOR0",
+    "label": "JRS CAP PROPRIO",
+    "lastDatePrior": "11/08/2026"
+   },
+   {
+    "assetIssued": "VALEACNOR0",
+    "paymentDate": "07/01/2026",
+    "rate": "1,24410248600",
+    "relatedTo": "2º Semestre/2025",
+    "approvedOn": "27/11/2025",
+    "isinCode": "BRVALEACNOR0",
+    "label": "DIVIDENDO",
+    "lastDatePrior": "11/12/2025"
+   },
+   {
+    "assetIssued": "VALEACNOR0",
+    "paymentDate": "04/03/2026",
+    "rate": "0,76813353800",
+    "relatedTo": "2º Semestre/2025",
+    "approvedOn": "27/11/2025",
+    "isinCode": "BRVALEACNOR0",
+    "label": "DIVIDENDO",
+    "lastDatePrior": "11/12/2025"
+   },
+   {
+    "assetIssued": "VALEACNOR0",
+    "paymentDate": "04/03/2026",
+    "rate": "1,56953503300",
+    "relatedTo": "2º Semestre/2025",
+    "approvedOn": "27/11/2025",
+    "isinCode": "BRVALEACNOR0",
+    "label": "JRS CAP PROPRIO",
+    "lastDatePrior": "11/12/2025"
+   }
+  ],
+  "subscriptions": []
+ }
+]

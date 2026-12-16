@@ -1,0 +1,119 @@
+[
+ {
+  "code": "BBAS",
+  "stockDividends": [
+   {
+    "assetIssued": "BBASACNOR3",
+    "factor": "100,00000000000",
+    "approvedOn": "",
+    "isinCode": "BRBBASACNOR3",
+    "label": "DESDOBRAMENTO",
+    "lastDatePrior": "15/04/2024",
+    "remarks": ""
+   }
+  ],
+  "cashDividends": [
+   {
+    "assetIssued": "BBASACNOR3",
+    "paymentDate": "11/09/2026",
+    "rate": "0,10245643978",
+    "relatedTo": "2º Trimestre/2026",
+    "approvedOn": "10/08/2026",
+    "isinCode": "BRBBASACNOR3",
+    "label": "JRS CAP PROPRIO",
+    "lastDatePrior": "01/09/2026"
+   },
+   {
+    "assetIssued": "BBASACNOR3",
+    "paymentDate": "11/09/2026",
+    "rate": "0,03450628312",
+    "relatedTo": "3º Trimestre/2026",
+    "approvedOn": "14/08/2026",
+    "isinCode": "BRBBASACNOR3",
+    "label": "JRS CAP PROPRIO",
+    "lastDatePrior": "01/09/2026"
+   },
+   {
+    "assetIssued": "BBASACNOR3",
+    "paymentDate": "11/09/2026",
+    "rate": "0,00281361809",
+    "relatedTo": "2º Trimestre/2026",
+    "approvedOn": "10/08/2026",
+    "isinCode": "BRBBASACNOR3",
+    "label": "RENDIMENTO",
+    "lastDatePrior": "01/09/2026"
+   },
+   {
+    "assetIssued": "BBASACNOR3",
+    "paymentDate": "11/06/2026",
+    "rate": "0,08157785203",
+    "relatedTo": "1º Trimestre/2026",
+    "approvedOn": "11/05/2026",
+    "isinCode": "BRBBASACNOR3",
+    "label": "JRS CAP PROPRIO",
+    "lastDatePrior": "01/06/2026"
+   },
+   {
+    "assetIssued": "BBASACNOR3",
+    "paymentDate": "11/06/2026",
+    "rate": "0,05968401166",
+    "relatedTo": "2º Trimestre/2026",
+    "approvedOn": "15/05/2026",
+    "isinCode": "BRBBASACNOR3",
+    "label": "JRS CAP PROPRIO",
+    "lastDatePrior": "01/06/2026"
+   },
+   {
+    "assetIssued": "BBASACNOR3",
+    "paymentDate": "11/03/2026",
+    "rate": "0,07014190105",
+    "relatedTo": "1º Trimestre/2026",
+    "approvedOn": "12/02/2026",
+    "isinCode": "BRBBASACNOR3",
+    "label": "JRS CAP PROPRIO",
+    "lastDatePrior": "02/03/2026"
+   },
+   {
+    "assetIssued": "BBASACNOR3",
+    "paymentDate": "05/03/2026",
+    "rate": "0,21630429188",
+    "relatedTo": "4º Trimestre/2025",
+    "approvedOn": "10/02/2026",
+    "isinCode": "BRBBASACNOR3",
+    "label": "JRS CAP PROPRIO",
+    "lastDatePrior": "23/02/2026"
+   },
+   {
+    "assetIssued": "BBASACNOR3",
+    "paymentDate": "05/03/2026",
+    "rate": "0,00518759764",
+    "relatedTo": "4º Trimestre/2025",
+    "approvedOn": "10/02/2026",
+    "isinCode": "BRBBASACNOR3",
+    "label": "RENDIMENTO",
+    "lastDatePrior": "23/02/2026"
+   },
+   {
+    "assetIssued": "BBASACNOR3",
+    "paymentDate": "12/12/2025",
+    "rate": "0,04583263233",
+    "relatedTo": "4º Trimestre/2025",
+    "approvedOn": "10/11/2025",
+    "isinCode": "BRBBASACNOR3",
+    "label": "JRS CAP PROPRIO",
+    "lastDatePrior": "02/12/2025"
+   },
+   {
+    "assetIssued": "BBASACNOR3",
+    "paymentDate": "11/12/2025",
+    "rate": "0,07192713139",
+    "relatedTo": "3º Trimestre/2025",
+    "approvedOn": "10/11/2025",
+    "isinCode": "BRBBASACNOR3",
+    "label": "JRS CAP PROPRIO",
+    "lastDatePrior": "01/12/2025"
+   }
+  ],
+  "subscriptions": []
+ }
+]

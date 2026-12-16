@@ -1,0 +1,137 @@
+{
+ "code": "MXRF",
+ "stockDividends": [],
+ "cashDividends": [
+  {
+   "assetIssued": "MXRFCTF008",
+   "paymentDate": "14/12/2026",
+   "rate": "0,09500000000",
+   "relatedTo": "Novembro-2026/2026",
+   "approvedOn": "30/11/2026",
+   "isinCode": "BRMXRFCTF008",
+   "label": "RENDIMENTO",
+   "lastDatePrior": "30/11/2026"
+  },
+  {
+   "assetIssued": "MXRFCTF008",
+   "paymentDate": "16/11/2026",
+   "rate": "0,09500000000",
+   "relatedTo": "Outubro-2026/2026",
+   "approvedOn": "30/10/2026",
+   "isinCode": "BRMXRFCTF008",
+   "label": "RENDIMENTO",
+   "lastDatePrior": "30/10/2026"
+  },
+  {
+   "assetIssued": "MXRFCTF008",
+   "paymentDate": "15/10/2026",
+   "rate": "0,10000000000",
+   "relatedTo": "Setembro-2026/2026",
+   "approvedOn": "30/09/2026",
+   "isinCode": "BRMXRFCTF008",
+   "label": "RENDIMENTO",
+   "lastDatePrior": "30/09/2026"
+  },
+  {
+   "assetIssued": "MXRFCTF008",
+   "paymentDate": "15/09/2026",
+   "rate": "0,10000000000",
+   "relatedTo": "Agosto-2026/2026",
+   "approvedOn": "31/08/2026",
+   "isinCode": "BRMXRFCTF008",
+   "label": "RENDIMENTO",
+   "lastDatePrior": "31/08/2026"
+  },
+  {
+   "assetIssued": "MXRFCTF008",
+   "paymentDate": "14/08/2026",
+   "rate": "0,10000000000",
+   "relatedTo": "Julho-2026/2026",
+   "approvedOn": "31/07/2026",
+   "isinCode": "BRMXRFCTF008",
+   "label": "RENDIMENTO",
+   "lastDatePrior": "31/07/2026"
+  },
+  {
+   "assetIssued": "MXRFCTF008",
+   "paymentDate": "14/07/2026",
+   "rate": "0,10000000000",
+   "relatedTo": "Junho-2026/2026",
+   "approvedOn": "30/06/2026",
+   "isinCode": "BRMXRFCTF008",
+   "label": "RENDIMENTO",
+   "lastDatePrior": "30/06/2026"
+  },
+  {
+   "assetIssued": "MXRFCTF008",
+   "paymentDate": "15/06/2026",
+   "rate": "0,10000000000",
+   "relatedTo": "Maio-2026/2026",
+   "approvedOn": "29/05/2026",
+   "isinCode": "BRMXRFCTF008",
+   "label": "RENDIMENTO",
+   "lastDatePrior": "29/05/2026"
+  },
+  {
+   "assetIssued": "MXRFCTF008",
+   "paymentDate": "15/05/2026",
+   "rate": "0,10000000000",
+   "relatedTo": "Abril-2026/2026",
+   "approvedOn": "30/04/2026",
+   "isinCode": "BRMXRFCTF008",
+   "label": "RENDIMENTO",
+   "lastDatePrior": "30/04/2026"
+  },
+  {
+   "assetIssued": "MXRFCTF008",
+   "paymentDate": "15/04/2026",
+   "rate": "0,09500000000",
+   "relatedTo": "Março-2026/2026",
+   "approvedOn": "31/03/2026",
+   "isinCode": "BRMXRFCTF008",
+   "label": "RENDIMENTO",
+   "lastDatePrior": "31/03/2026"
+  },
+  {
+   "assetIssued": "MXRFCTF008",
+   "paymentDate": "13/03/2026",
+   "rate": "0,10000000000",
+   "relatedTo": "Fevereiro-2026/2026",
+   "approvedOn": "27/02/2026",
+   "isinCode": "BRMXRFCTF008",
+   "label": "RENDIMENTO",
+   "lastDatePrior": "27/02/2026"
+  },
+  {
+   "assetIssued": "MXRFCTF008",
+   "paymentDate": "13/02/2026",
+   "rate": "0,10000000000",
+   "relatedTo": "Janeiro-2026/2026",
+   "approvedOn": "30/01/2026",
+   "isinCode": "BRMXRFCTF008",
+   "label": "RENDIMENTO",
+   "lastDatePrior": "30/01/2026"
+  },
+  {
+   "assetIssued": "MXRFCTF008",
+   "paymentDate": "15/01/2026",
+   "rate": "0,10000000000",
+   "relatedTo": "Dezembro-2025/2025",
+   "approvedOn": "30/12/2025",
+   "isinCode": "BRMXRFCTF008",
+   "label": "RENDIMENTO",
+   "lastDatePrior": "30/12/2025"
+  },
+  {
+   "assetIssued": "MXRFCTF008",
+   "paymentDate": "12/12/2025",
+   "rate": "0,10000000000",
+   "relatedTo": "Novembro-2025/2025",
+   "approvedOn": "28/11/2025",
+   "isinCode": "BRMXRFCTF008",
+   "label": "RENDIMENTO",
+   "lastDatePrior": "28/11/2025"
+  }
+ ],
+ "subscriptions": []
+}
